@@ -2,10 +2,8 @@ from livro import Livro
 from bst import BST
 from avl import AVL
 from utils import carregar_livros_csv
-
-def exibir_lista(lista):
-    for item in lista:
-        print(item)
+from visualizacao import desenhar_arvore
+from comparacao import comparar_bst_avl
 
 def menu():
     bst = BST()
@@ -17,8 +15,8 @@ def menu():
         print("2 - Carregar livros de arquivo")
         print("3 - Buscar livro por ID")
         print("4 - Remover livro")
-        print("5 - Listar livros (BST)")
-        print("6 - Listar livros (AVL)")
+        print("5 - Visualizar árvore BST (com percursos)")
+        print("6 - Visualizar árvore AVL (com percursos)")
         print("7 - Comparar BST vs AVL")
         print("0 - Sair")
         op = input("Escolha uma opção: ")
@@ -28,11 +26,24 @@ def menu():
                 id = int(input("ID: "))
                 titulo = input("Título: ")
                 autor = input("Autor: ")
-                livro = Livro(id, titulo, autor)
-                bst.adicionar(livro)
-                avl.adicionar(livro)
             except ValueError:
                 print("ID inválido.")
+                continue
+
+            # Verifica se já existe na BST (usar BST porque contém todos os livros atuais)
+            existente = bst.buscar(bst.raiz, id)
+            if existente:
+                print("ID já existe no sistema:")
+                print("  Atual ->", existente.livro)
+                resp = input("Deseja sobrescrever os dados deste livro? (s/n): ").strip().lower()
+                if resp not in ("s", "sim", "y", "yes"):
+                    print("Inserção cancelada.")
+                    continue
+                # se aceitou sobrescrever, cria e adiciona (vai atualizar em BST e AVL)
+            livro = Livro(id, titulo, autor)
+            bst.adicionar(livro)
+            avl.adicionar(livro)
+            print("Livro inserido/atualizado com sucesso!")
 
         elif op == "2":
             nome = input("Nome do arquivo (ex: livros.csv): ")
@@ -64,36 +75,58 @@ def menu():
             except ValueError:
                 print("ID inválido.")
 
+        # --- Visualização da BST ---
         elif op == "5":
-            print("\n--- BST ---")
+            if not bst.raiz:
+                print("A árvore BST está vazia.")
+                continue
+            print("\n--- Visualizar BST ---")
             print("1 - Pré-Ordem\n2 - In-Ordem\n3 - Pós-Ordem\n4 - Em Largura")
             sub = input("Escolha: ")
             if sub == "1":
-                exibir_lista(bst.pre_ordem(bst.raiz))
+                ordem = bst.pre_ordem(bst.raiz)
             elif sub == "2":
-                exibir_lista(bst.in_ordem(bst.raiz))
+                ordem = bst.in_ordem(bst.raiz)
             elif sub == "3":
-                exibir_lista(bst.pos_ordem(bst.raiz))
+                ordem = bst.pos_ordem(bst.raiz)
             elif sub == "4":
-                exibir_lista(bst.em_largura(bst.raiz))
+                ordem = bst.em_largura(bst.raiz)
+            else:
+                print("Opção inválida.")
+                continue
+            for livro in ordem:
+                print(livro)
+            print("\nGerando visualização gráfica da árvore BST...")
+            desenhar_arvore(bst.raiz, ordem)
 
+        # --- Visualização da AVL ---
         elif op == "6":
-            print("\n--- AVL ---")
+            if not avl.raiz:
+                print("A árvore AVL está vazia.")
+                continue
+            print("\n--- Visualizar AVL ---")
             print("1 - Pré-Ordem\n2 - In-Ordem\n3 - Pós-Ordem\n4 - Em Largura")
             sub = input("Escolha: ")
             if sub == "1":
-                exibir_lista(avl.pre_ordem(avl.raiz))
+                ordem = avl.pre_ordem(avl.raiz)
             elif sub == "2":
-                exibir_lista(avl.in_ordem(avl.raiz))
+                ordem = avl.in_ordem(avl.raiz)
             elif sub == "3":
-                exibir_lista(avl.pos_ordem(avl.raiz))
+                ordem = avl.pos_ordem(avl.raiz)
             elif sub == "4":
-                exibir_lista(avl.em_largura(avl.raiz))
+                ordem = avl.em_largura(avl.raiz)
+            else:
+                print("Opção inválida.")
+                continue
+            for livro in ordem:
+                print(livro)
+            print("\nGerando visualização gráfica da árvore AVL...")
+            desenhar_arvore(avl.raiz, ordem)
 
+        # --- Comparação BST vs AVL ---
         elif op == "7":
-            print(f"Comparações BST: {bst.comparacoes}")
-            print(f"Comparações AVL: {avl.comparacoes}")
-            print(f"Rotações AVL: {avl.rotacoes}")
+            print("\n=== Comparação BST vs AVL ===")
+            comparar_bst_avl(bst, avl)
 
         elif op == "0":
             break

@@ -6,7 +6,13 @@ class BST:
         self.raiz = None
         self.comparacoes = 0  # usado para análise comparativa
 
+    # ===== INSERÇÃO =====
+    def adicionar(self, livro):
+        """Adiciona um novo livro à árvore BST."""
+        self.raiz = self.inserir(self.raiz, livro)
+
     def inserir(self, raiz, livro):
+        """Insere recursivamente um livro na árvore (substitui se ID já existir)."""
         self.comparacoes += 1
         if raiz is None:
             return No(livro)
@@ -14,11 +20,12 @@ class BST:
             raiz.esq = self.inserir(raiz.esq, livro)
         elif livro.id > raiz.livro.id:
             raiz.dir = self.inserir(raiz.dir, livro)
+        else:
+            # ID já existe -> atualiza os dados do livro no nó
+            raiz.livro = livro
         return raiz
 
-    def adicionar(self, livro):
-        self.raiz = self.inserir(self.raiz, livro)
-
+    # ===== BUSCA =====
     def buscar(self, raiz, id):
         self.comparacoes += 1
         if raiz is None or raiz.livro.id == id:
@@ -27,6 +34,7 @@ class BST:
             return self.buscar(raiz.esq, id)
         return self.buscar(raiz.dir, id)
 
+    # ===== REMOÇÃO =====
     def minimo(self, raiz):
         atual = raiz
         while atual.esq:
@@ -36,6 +44,7 @@ class BST:
     def remover(self, raiz, id):
         if raiz is None:
             return raiz
+
         if id < raiz.livro.id:
             raiz.esq = self.remover(raiz.esq, id)
         elif id > raiz.livro.id:
@@ -53,7 +62,7 @@ class BST:
     def deletar(self, id):
         self.raiz = self.remover(self.raiz, id)
 
-    # Percursos
+    # ===== PERCURSOS =====
     def pre_ordem(self, raiz):
         res = []
         if raiz:

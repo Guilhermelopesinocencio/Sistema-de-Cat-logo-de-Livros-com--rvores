@@ -48,6 +48,8 @@ class AVL:
         elif livro.id > raiz.livro.id:
             raiz.dir = self.inserir(raiz.dir, livro)
         else:
+            # ID igual: atualiza os dados do livro
+            raiz.livro = livro
             return raiz
 
         raiz.altura = 1 + max(self.altura(raiz.esq), self.altura(raiz.dir))
@@ -106,7 +108,7 @@ class AVL:
             raiz.livro = temp.livro
             raiz.dir = self.remover(raiz.dir, temp.livro.id)
 
-        if not raiz:
+        if raiz is None:
             return raiz
 
         raiz.altura = 1 + max(self.altura(raiz.esq), self.altura(raiz.dir))
