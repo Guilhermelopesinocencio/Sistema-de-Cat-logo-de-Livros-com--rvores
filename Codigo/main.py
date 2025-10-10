@@ -18,6 +18,7 @@ def menu():
         print("5 - Visualizar árvore BST (com percursos)")
         print("6 - Visualizar árvore AVL (com percursos)")
         print("7 - Comparar BST vs AVL")
+        print("8 - Atualizar autor de um livro")
         print("0 - Sair")
         op = input("Escolha uma opção: ")
 
@@ -127,6 +128,25 @@ def menu():
         elif op == "7":
             print("\n=== Comparação BST vs AVL ===")
             comparar_bst_avl(bst, avl)
+            
+        elif op == "8":
+            try:
+                id = int(input("Digite o ID do livro a atualizar: "))
+                no_bst = bst.buscar(bst.raiz, id)
+                no_avl = avl.buscar(avl.raiz, id)
+
+                if no_bst and no_avl:
+                    print(f"Livro encontrado: {no_bst.livro}")
+                    novo_autor = input("Digite o novo autor: ")
+
+                    # Atualiza o autor em ambos
+                    no_bst.livro.autor = novo_autor
+                    no_avl.livro.autor = novo_autor
+                    print("Autor atualizado com sucesso!")
+                else:
+                    print("Livro não encontrado nas árvores.")
+            except ValueError:
+                print("ID inválido.")
 
         elif op == "0":
             break

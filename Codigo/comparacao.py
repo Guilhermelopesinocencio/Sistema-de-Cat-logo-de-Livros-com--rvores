@@ -18,15 +18,16 @@ def comparar_bst_avl(bst, avl):
     bst_teste = BST()
     avl_teste = AVL()
 
-    inicio_bst = time.time()
+    # Usa perf_counter() para medir tempos com alta precisão
+    inicio_bst = time.perf_counter()
     for l in livros:
         bst_teste.adicionar(l)
-    tempo_bst = (time.time() - inicio_bst) * 1000
+    tempo_bst = (time.perf_counter() - inicio_bst) * 1000  # em milissegundos
 
-    inicio_avl = time.time()
+    inicio_avl = time.perf_counter()
     for l in livros:
         avl_teste.adicionar(l)
-    tempo_avl = (time.time() - inicio_avl) * 1000
+    tempo_avl = (time.perf_counter() - inicio_avl) * 1000  # em milissegundos
 
     # --- Teste de Busca ---
     if len(livros) >= 3:
@@ -34,26 +35,26 @@ def comparar_bst_avl(bst, avl):
     else:
         chaves_busca = [livros[i].id for i in range(len(livros))]
 
-    inicio_bst_busca = time.time()
+    inicio_bst_busca = time.perf_counter()
     for chave in chaves_busca:
         bst_teste.buscar(bst_teste.raiz, chave)
-    tempo_bst_busca = (time.time() - inicio_bst_busca) * 1000
+    tempo_bst_busca = (time.perf_counter() - inicio_bst_busca) * 1000
 
-    inicio_avl_busca = time.time()
+    inicio_avl_busca = time.perf_counter()
     for chave in chaves_busca:
         avl_teste.buscar(avl_teste.raiz, chave)
-    tempo_avl_busca = (time.time() - inicio_avl_busca) * 1000
+    tempo_avl_busca = (time.perf_counter() - inicio_avl_busca) * 1000
 
     # --- Resultados no terminal ---
     print("\n=== Comparação de Desempenho (Dados Atuais) ===")
     print(f"Total de livros comparados: {len(livros)}")
     print(f"\n📘 Inserção:")
-    print(f"BST -> {tempo_bst:.3f} ms, Comparações: {bst_teste.comparacoes}")
-    print(f"AVL -> {tempo_avl:.3f} ms, Comparações: {avl_teste.comparacoes}, Rotações: {avl_teste.rotacoes}")
+    print(f"BST -> {tempo_bst:.6f} ms, Comparações: {bst_teste.comparacoes}")
+    print(f"AVL -> {tempo_avl:.6f} ms, Comparações: {avl_teste.comparacoes}, Rotações: {avl_teste.rotacoes}")
 
     print(f"\n🔍 Busca:")
-    print(f"BST -> {tempo_bst_busca:.3f} ms")
-    print(f"AVL -> {tempo_avl_busca:.3f} ms")
+    print(f"BST -> {tempo_bst_busca:.6f} ms")
+    print(f"AVL -> {tempo_avl_busca:.6f} ms")
 
     # --- Gráfico comparativo (extra visual) ---
     plt.figure(figsize=(8, 5))
