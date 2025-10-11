@@ -137,7 +137,14 @@ def menu():
 
                 if no_bst and no_avl:
                     print(f"Livro encontrado: {no_bst.livro}")
-                    novo_autor = input("Digite o novo autor: ")
+
+                    # Solicita o novo autor, garantindo que não seja vazio
+                    while True:
+                        novo_autor = input("Digite o novo autor: ")
+                        if novo_autor.strip():  # Verifica se não é vazio
+                            break
+                        else:
+                            print("O autor não pode ser vazio. Por favor, digite um autor válido.")
 
                     # Atualiza o autor em ambos
                     no_bst.livro.autor = novo_autor
@@ -147,6 +154,7 @@ def menu():
                     print("Livro não encontrado nas árvores.")
             except ValueError:
                 print("ID inválido.")
+
 
         elif op == "0":
             break
